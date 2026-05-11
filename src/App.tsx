@@ -4,13 +4,19 @@ import LessonDemo from "./LessonDemo";
 import LessonDerivatives from "./LessonDerivatives";
 import LessonLLN from "./LessonLLN";
 import LessonProjectile from "./LessonProjectile";
+import LessonTrigonometry from "./LessonTrigonometry";
 import RiemannSumLessonDemo from "./RiemannSumLesson";
 import AppLayout from "./AppLayout";
 import { Button } from "@/components/ui/button";
 
 export default function App() {
   const [activeLesson, setActiveLesson] = useState<
-    "riemann" | "quadratic" | "lln" | "projectile" | "derivatives"
+    | "riemann"
+    | "quadratic"
+    | "lln"
+    | "projectile"
+    | "derivatives"
+    | "trigonometry"
   >("riemann");
 
   const title = useMemo(() => {
@@ -19,6 +25,7 @@ export default function App() {
     if (activeLesson === "projectile") return "Projectile Motion Lesson";
     if (activeLesson === "derivatives")
       return "Derivatives from First Principles Lesson";
+    if (activeLesson === "trigonometry") return "Trigonometry Lesson";
     return "Law of Large Numbers Lesson";
   }, [activeLesson]);
 
@@ -63,6 +70,13 @@ export default function App() {
           >
             Derivatives
           </Button>
+          <Button
+            size="sm"
+            variant={activeLesson === "trigonometry" ? "default" : "outline"}
+            onClick={() => setActiveLesson("trigonometry")}
+          >
+            Trigonometry
+          </Button>
         </>
       }
     >
@@ -74,6 +88,8 @@ export default function App() {
         <LessonProjectile />
       ) : activeLesson === "derivatives" ? (
         <LessonDerivatives />
+      ) : activeLesson === "trigonometry" ? (
+        <LessonTrigonometry />
       ) : (
         <LessonLLN />
       )}
